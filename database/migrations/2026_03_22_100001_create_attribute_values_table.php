@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('attribute_values', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('attribute_id')->constrained()->cascadeOnDelete();
+            $table->string('value'); // AMD, INTEL, AM5, DDR5, ATX, vb.
+            $table->timestamps();
+        });
+
+        Schema::table('attribute_values', function (Blueprint $table) {
+            $table->unique(['attribute_id', 'value']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('attribute_values');
+    }
+};

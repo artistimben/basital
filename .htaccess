@@ -1,0 +1,27 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Do not expose hidden files/folders (.env, .git, etc.)
+    RewriteRule "(^|/)\." - [F,L]
+
+    # Keep direct access for ACME challenge files (SSL validation)
+    RewriteRule ^\.well-known/ - [L]
+
+    # If request is not already in /public, send it there
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Block direct access to sensitive project files
+<FilesMatch "(^\.env|^artisan|^composer\.(json|lock)|^package(-lock)?\.json|^phpunit\.xml|^webpack\.mix\.js|^vite\.config\..*|^server\.php)$">
+    Require all denied
+</FilesMatch>
+
+# Block common secret/config file extensions
+<FilesMatch "\.(ini|log|sh|sql|yml|yaml|bak|dist|md)$">
+    Require all denied
+</FilesMatch>
+
+# Directory listing off
+Options -Indexes
+
